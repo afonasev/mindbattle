@@ -25,24 +25,51 @@
     }
   },
   "progress": {
-    "independentExactPass": 98,
+    "independentExactPass": 99,
     "metadataBinding": "NotRun",
     "finalQa": "NotRun",
     "integration": "NotRun",
-    "lastAcceptedQa": "current-vitest.json",
+    "lastAcceptedQa": "045-080-authorized-repair-vitest.json",
     "activeReview": null,
     "nextReady": [],
     "contextCompactions": 1,
     "scope": "history-france only. Topic and own audit directory writable. Review metadata only after 100 independent exact FINAL PASS. Planning and ledger read-only.",
     "remainingGates": [
-      "Explicit authorization for any additional directed cycle for 045 and 080 while preserving HOLD history",
-      "Independent exact CURRENT FINAL PASS on both remaining IDs",
+      "Explicit authorization to address the date wording in 045 after the newly authorized cycle ended in HOLD",
+      "Independent exact CURRENT FINAL PASS on 045",
       "Bind review metadata to final topic bytes",
       "Final typecheck and four permitted Vitest suites",
       "Local completion commit and verify integration status",
-      "Start exactly one free next-topic chat only after all gates close"
+      "Start exactly one free next-topic chat after the topic is complete"
     ],
     "holds": [
+      {
+        "position": 45,
+        "id": "history-france-civil-code",
+        "reason": "Разрешённая направленная правка устранила подсказку, но ошибочно указала ночь на 4 августа вместо заседания вечером 4 августа. Сохранён исходный текст.",
+        "evidence": "045-080-authorized-repair-initial.json"
+      }
+    ],
+    "status": "HOLD",
+    "topicSha256": "75e317720a4913d65700fdf20faee269791664995896610b42d038dea6b838ee",
+    "checkedFreeze": 100,
+    "currentQa": {
+      "vitest": {
+        "outcome": "PASS",
+        "report": "045-080-authorized-repair-vitest.json",
+        "passedTests": 10,
+        "suites": [
+          "tests/unit/catalog-topics.test.ts",
+          "tests/unit/content-answer-notes.test.ts"
+        ]
+      },
+      "typecheck": "NotRun",
+      "catalogFull": "NotRun",
+      "fullSuite": "NotRun",
+      "playerAcceptance": "NotRun"
+    },
+    "nextTopic": "NotRun",
+    "historicalHolds": [
       {
         "position": 45,
         "id": "history-france-civil-code",
@@ -56,10 +83,7 @@
         "evidence": "073-082-repair-initial.json"
       }
     ],
-    "status": "HOLD",
-    "topicSha256": "8c906f640630a4210b118b381944ae48b59a351b0bfd1ab06b94a42aa85f0ce3",
-    "checkedFreeze": 100,
-    "currentQa": {
+    "previousQa": {
       "typecheck": "PASS",
       "vitest": {
         "outcome": "PASS",
@@ -77,7 +101,6 @@
       },
       "fullSuite": "NotRun",
       "playerAcceptance": "NotRun"
-    },
-    "nextTopic": "NotRun"
+    }
   }
 }
