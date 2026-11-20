@@ -262,6 +262,46 @@
       "id": "ecology-environment-native-plants",
       "sha256": "1d70612e2897c25bb25cca61948adc6b97540a05f80f58a35c40b2d3a87fccfd",
       "finalEvidence": "051-060-final.json"
+    },
+    {
+      "id": "ecology-environment-carrying-capacity",
+      "sha256": "a584ce58f87d72a4d81d18179d90f94fc95e0d1ff9de614ccdce8798bb2b38bc",
+      "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-limiting-factor",
+      "sha256": "312b20043d90ec4bc97accba6c528cdf1d6d6c5e4af4347cd067137bc710b037",
+      "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-keystone-species",
+      "sha256": "90864c8045b9dbf0c82a5c82e97c90d9a7b323b0cefca066aada1e9501c8ba6e",
+      "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-indicator-species",
+      "sha256": "4ee5a64a891a6ba9e38e3b71b8e98bcf93353eeaa38ae699aeee8983a785481a",
+      "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-invasive-species",
+      "sha256": "169262d595e5dbcc022682eec7c815391a0abe59755ba10c9c922bcf58a373d1",
+      "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-edge-effect",
+      "sha256": "7ec62c50654026814267cb60f88528610074502dbd539a572149033a8eae50d2",
+      "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-resilience",
+      "sha256": "7875be7a92421b2fad2fafc2daf4e0f092d2a037c211f7981c4fd1849fab8c9f",
+      "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-fragmentation",
+      "sha256": "e061d636a4d8b1c4f37e12eeb9ec7bd43cef99382d2bce8943b589a1723cc3a1",
+      "finalEvidence": "061-070-final.json"
     }
   ],
   "remaining": [
@@ -274,16 +314,8 @@
     "ecology-environment-ecological-footprint",
     "ecology-environment-public-transport",
     "ecology-environment-rain-garden",
-    "ecology-environment-carrying-capacity",
-    "ecology-environment-limiting-factor",
-    "ecology-environment-keystone-species",
-    "ecology-environment-indicator-species",
-    "ecology-environment-invasive-species",
     "ecology-environment-ecological-niche",
-    "ecology-environment-edge-effect",
     "ecology-environment-ecotone",
-    "ecology-environment-resilience",
-    "ecology-environment-fragmentation",
     "ecology-environment-activated-sludge",
     "ecology-environment-anaerobic-digestion",
     "ecology-environment-reverse-osmosis",
@@ -331,7 +363,7 @@
     ],
     "status": "NotRun",
     "baseline": "PASS, 20/20 plus typecheck",
-    "currentAffected": "PASS, 18/18 content+answer-notes tests, through 060",
+    "currentAffected": "PASS, 18/18 content+answer-notes tests, through 070",
     "wholeTopicBinding": "NotRun, review metadata update requires all 100 current FINAL PASS",
     "finalTypecheckAndFourSuites": "NotRun, whole-topic completion pending",
     "diffCheck": {
@@ -355,9 +387,10 @@
     "036-039-affected-exit.json",
     "042-044-affected-exit.json",
     "046-050-affected-exit.json",
-    "051-060-affected-exit.json"
+    "051-060-affected-exit.json",
+    "061-070-affected-exit.json"
   ],
-  "currentTopicSha256": "acfee3a574b097fb1f25824c58ac31a6286942739d1c986aaa02217b97831b7a",
+  "currentTopicSha256": "23d5bc7482a321dc8062a0127584a9e792ebe3424e525f89670cb6c85921fcdb",
   "reviewer": "/root/reviewer",
   "pilot": {
     "acceptedDelta": 2,
@@ -371,7 +404,7 @@
     "elapsedSecondsFromCandidateFileToInitialFinalReceipt": 366,
     "measurementMethod": "Filesystem modification time difference, includes waiting and dependencies; excludes initial read-only intake before interruption."
   },
-  "next": "Закрыть 061/063/065 направленной сверкой, применить 061–070 по точным PASS. Позднее снять зависимости 048→079 и 058→081.",
+  "next": "Применить 075 и directed 072 после PASS. Сверить пакеты 076–085, которые закрывают часть зависимостей.",
   "researchAhead": {
     "packet": "011-018",
     "evidence": [
@@ -480,6 +513,31 @@
       "reason": "Старая справка 081 раскрывает ключ о дождевом саде.",
       "next": "Снять зависимость после применённого 081, при подтверждении независимого рецензента.",
       "wholeCardCredit": 0
+    },
+    {
+      "id": "ecology-environment-ecological-niche",
+      "status": "HOLD_DEPENDENCY",
+      "evidence": "066-070-initial.json",
+      "candidateSha256": "857dd4e4c041324643f7d118592259c8147a5690824dea2bfba21611c4d4bb9f",
+      "wholeCardCredit": 0,
+      "reason": "В текущих №079 и №085 прямо определена экологическая ниша через использование ресурсов.",
+      "peerIds": [
+        "ecology-environment-wildlife-corridor",
+        "ecology-environment-trophic-level"
+      ],
+      "next": "Сверить и снять зависимость после применённых №079/085."
+    },
+    {
+      "id": "ecology-environment-ecotone",
+      "status": "HOLD_DEPENDENCY",
+      "evidence": "066-070-initial.json",
+      "candidateSha256": "318b2e3daf048974c924e829300768b00aad081559ed3338e87205bc1f271907",
+      "wholeCardCredit": 0,
+      "reason": "В текущем №066 определение экотона раскрывает правильный ответ. №065/067 уже применены.",
+      "peerIds": [
+        "ecology-environment-ecological-niche"
+      ],
+      "next": "Сверить после применённого №066."
     }
   ],
   "contextHandoff": {
@@ -521,7 +579,7 @@
       "status": "READONLY ACK"
     }
   },
-  "acceptedCount": 51,
+  "acceptedCount": 59,
   "reviewerOwnershipReleased": "011-013-019-020-final.json",
-  "currentWork": "51 полный PASS после пакета 051–060. 054 HOLD после цикла, 058 зависит от 081. 061–065 INITIAL получен, 066–070 INITIAL в работе."
+  "currentWork": "59 полных PASS. №066 и №068 ждут применения зависимых карточек. 071–075 INITIAL получен, 076–080 INITIAL в работе."
 }
