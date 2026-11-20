@@ -1,8 +1,8 @@
 {
   "topicId": "ecology-environment",
   "processRevision": "2026-10-25",
-  "ownerThreadId": "01a1da14-270f-71f3-a42d-f35895c4c5bb",
-  "authorizingThreadId": "01a1d9e4-798f-7d73-8ea2-f192d7e6aae5",
+  "ownerThreadId": "01a1f80b-3413-7803-9fbe-d2c3e2ed69a0",
+  "authorizingThreadId": "01a1da14-270f-71f3-a42d-f35895c4c5bb",
   "baselineCommit": "95f90f3bb83b33d9f5f27a8c14d89b5924476076",
   "observedMain": "9a3dfeb3b6f3be84fc863be258e6a2219b5c3545",
   "baselineTopicSha256": "baf2b473b207e90d7eaa115af91a0a98c05460c3b8052ce82d951f5b59d35b2a",
@@ -232,7 +232,7 @@
     "elapsedSecondsFromCandidateFileToInitialFinalReceipt": 366,
     "measurementMethod": "Filesystem modification time difference, includes waiting and dependencies; excludes initial read-only intake before interruption."
   },
-  "next": "READONLY ACK successor takes same worktree, then START transfers ownership. Continue untouched022–100 while preserving003/020/021 HOLD fences.",
+  "next": "New owner starts authoring unprocessed022 with one independent reviewer, then other unfinished cards. Old owner performs no further content/reviewer work.",
   "researchAhead": {
     "packet": "011-018",
     "evidence": [
@@ -244,9 +244,11 @@
     "sourceAttemptFence": "USGS 1995 primary fetch returned 403. Canada.ca official alternative successfully read for 012/013. No third source for that exhausted claim."
   },
   "ownership": {
-    "currentOwnerThreadId": "01a1da14-270f-71f3-a42d-f35895c4c5bb",
-    "stage": "Finishing assigned atomic slice before context handoff",
-    "reviewer": "/root/ecology_reviewer",
+    "currentOwnerThreadId": "01a1f80b-3413-7803-9fbe-d2c3e2ed69a0",
+    "previousOwnerThreadId": "01a1da14-270f-71f3-a42d-f35895c4c5bb",
+    "stage": "Transferred after READONLY ACK, START follows this commit",
+    "previousReviewer": "/root/ecology_reviewer",
+    "previousReviewerReleased": true,
     "replacementReviewerAllowedAfterRelease": true
   },
   "holds": [
@@ -276,8 +278,8 @@
   ],
   "contextHandoff": {
     "reason": "Long-running author/reviewer source contexts approach session capacity. Finish current applied slice, retain a single successor and stop old control.",
-    "successorThreadId": null,
-    "state": "READY_FOR_READONLY_SUCCESSOR",
+    "successorThreadId": "01a1f80b-3413-7803-9fbe-d2c3e2ed69a0",
+    "state": "OWNERSHIP_TRANSFERRED",
     "authorization": "Current user AGENTS.md explicitly requires one replacement chat at context saturation. Original START remains active for all 100 cards.",
     "worktree": "/Users/eaafonasev/.codex/worktrees/ecology-environment-quality-20261114/mindbattle",
     "dependencies": "node_modules retained for immediate authorized continuation on the same worktree; no game, Player or build created.",
@@ -303,7 +305,15 @@
     "sourceAttempts": "020-021-source-holds.json. Do not reset via new chat/source name. Primary failure and one official alternative already used for 020 and 021.",
     "futureTopic": "Only after all 100 ecology cards have independent current-hash FINAL PASS and binding/checks succeed, choose one free topic outside exact2000 and launch it by READONLY ACK→START as original user ordered.",
     "savedContentCommit": "6960de20b283975330b7e646aae984946151e35c",
-    "reviewerState": "Finished and explicitly released assigned work in 011-013-019-020-final.json reviewerHandoff."
+    "reviewerState": "Finished and explicitly released assigned work in 011-013-019-020-final.json reviewerHandoff.",
+    "ack": {
+      "verifiedHead": "4f3831861ba258982b260f2d5d77e02a0ef546d8",
+      "observedMain": "917960702a915ecfbcd502f2c155542dd8a9c8b5",
+      "topicSha256": "89888603c9d055cc71caaa1851333672c25052539d065abd69b2779cbdc040ba",
+      "frozenFields": "PASS",
+      "exactIndependentFinal": 18,
+      "status": "READONLY ACK"
+    }
   },
   "acceptedCount": 18,
   "reviewerOwnershipReleased": "011-013-019-020-final.json",
