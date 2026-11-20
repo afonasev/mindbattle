@@ -25,24 +25,46 @@
     }
   },
   "progress": {
-    "independentExactPass": 99,
-    "metadataBinding": "NotRun",
-    "finalQa": "NotRun",
+    "independentExactPass": 100,
+    "metadataBinding": "PASS",
+    "finalQa": "PASS",
     "integration": "NotRun",
-    "lastAcceptedQa": "045-080-authorized-repair-vitest.json",
+    "lastAcceptedQa": "final-vitest.json",
     "activeReview": null,
     "nextReady": [],
     "contextCompactions": 1,
     "scope": "history-france only. Topic and own audit directory writable. Review metadata only after 100 independent exact FINAL PASS. Planning and ledger read-only.",
-    "remainingGates": [
-      "Explicit authorization to address the date wording in 045 after the newly authorized cycle ended in HOLD",
-      "Independent exact CURRENT FINAL PASS on 045",
-      "Bind review metadata to final topic bytes",
-      "Final typecheck and four permitted Vitest suites",
-      "Local completion commit and verify integration status",
-      "Start exactly one free next-topic chat after the topic is complete"
-    ],
-    "holds": [
+    "remainingGates": [],
+    "holds": [],
+    "status": "complete",
+    "topicSha256": "5bd89d8495c88b3429a3d411d6a34b2383309569019abe4fc2050ff69f61b143",
+    "checkedFreeze": 100,
+    "currentQa": {
+      "typecheck": "PASS",
+      "vitest": {
+        "outcome": "PASS",
+        "passedTests": 20,
+        "suites": 4,
+        "report": "final-vitest.json"
+      },
+      "catalogFull": "PASS",
+      "fullSuite": "NotRun",
+      "playerAcceptance": "NotRun"
+    },
+    "nextTopic": "Separate Codex chat after local commit",
+    "historicalHolds": [
+      {
+        "position": 45,
+        "id": "history-france-civil-code",
+        "reason": "Направленная правка сузила область равенства, но формулировка раскрывает ключ. Сохранён baseline. Для новой содержательной попытки нужно отдельное разрешение.",
+        "evidence": "043-052-repair-initial.json"
+      },
+      {
+        "position": 80,
+        "id": "history-france-convention-action",
+        "reason": "Направленная правка устранила смысловой дубль, но пояснение к варианту «Нидерланды» не объясняет его и выдаёт место первой сборки. Сохранён baseline. Для новой содержательной попытки нужно отдельное разрешение.",
+        "evidence": "073-082-repair-initial.json"
+      },
       {
         "position": 45,
         "id": "history-france-civil-code",
@@ -50,10 +72,7 @@
         "evidence": "045-080-authorized-repair-initial.json"
       }
     ],
-    "status": "HOLD",
-    "topicSha256": "75e317720a4913d65700fdf20faee269791664995896610b42d038dea6b838ee",
-    "checkedFreeze": 100,
-    "currentQa": {
+    "previousQa": {
       "vitest": {
         "outcome": "PASS",
         "report": "045-080-authorized-repair-vitest.json",
@@ -68,39 +87,6 @@
       "fullSuite": "NotRun",
       "playerAcceptance": "NotRun"
     },
-    "nextTopic": "NotRun",
-    "historicalHolds": [
-      {
-        "position": 45,
-        "id": "history-france-civil-code",
-        "reason": "Направленная правка сузила область равенства, но формулировка раскрывает ключ. Сохранён baseline. Для новой содержательной попытки нужно отдельное разрешение.",
-        "evidence": "043-052-repair-initial.json"
-      },
-      {
-        "position": 80,
-        "id": "history-france-convention-action",
-        "reason": "Направленная правка устранила смысловой дубль, но пояснение к варианту «Нидерланды» не объясняет его и выдаёт место первой сборки. Сохранён baseline. Для новой содержательной попытки нужно отдельное разрешение.",
-        "evidence": "073-082-repair-initial.json"
-      }
-    ],
-    "previousQa": {
-      "typecheck": "PASS",
-      "vitest": {
-        "outcome": "PASS",
-        "report": "current-vitest.json",
-        "passedTests": 19,
-        "suites": [
-          "tests/unit/catalog-topics.test.ts",
-          "tests/unit/content.test.ts",
-          "tests/unit/content-answer-notes.test.ts"
-        ]
-      },
-      "catalogFull": {
-        "outcome": "NotRun",
-        "reason": "Catalog test compares review metadata with current topic bytes. Metadata binding requires 100 independent exact FINAL PASS."
-      },
-      "fullSuite": "NotRun",
-      "playerAcceptance": "NotRun"
-    }
+    "bindingReport": "binding-checks.json"
   }
 }
