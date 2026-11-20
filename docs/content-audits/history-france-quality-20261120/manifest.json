@@ -1,0 +1,83 @@
+{
+  "topicId": "history-france",
+  "processRevision": "2026-10-25",
+  "branch": "codex/history-france-quality-20261120",
+  "owner": "01a1f9bf-39fe-7ca3-9f6e-df481e8d8017",
+  "reviewer": {
+    "agent": "/root/reviewer",
+    "model": "gpt-6.2-sol",
+    "effort": "medium"
+  },
+  "baseline": "baseline.json",
+  "metadataHistory": "metadata-history.json",
+  "pilot": {
+    "candidateToFinalSeconds": 199,
+    "independentExactPass": 3,
+    "hold": 0,
+    "substantiveReturns": 0,
+    "proceduralReturns": 1,
+    "bootstrapSeconds": null,
+    "reviewWaitSeconds": null,
+    "tokenCounts": null,
+    "qa": {
+      "report": "001-003-affected-vitest.json",
+      "passedTests": 10
+    }
+  },
+  "progress": {
+    "independentExactPass": 98,
+    "metadataBinding": "NotRun",
+    "finalQa": "NotRun",
+    "integration": "NotRun",
+    "lastAcceptedQa": "current-vitest.json",
+    "activeReview": null,
+    "nextReady": [],
+    "contextCompactions": 1,
+    "scope": "history-france only. Topic and own audit directory writable. Review metadata only after 100 independent exact FINAL PASS. Planning and ledger read-only.",
+    "remainingGates": [
+      "Explicit authorization for any additional directed cycle for 045 and 080 while preserving HOLD history",
+      "Independent exact CURRENT FINAL PASS on both remaining IDs",
+      "Bind review metadata to final topic bytes",
+      "Final typecheck and four permitted Vitest suites",
+      "Local completion commit and verify integration status",
+      "Start exactly one free next-topic chat only after all gates close"
+    ],
+    "holds": [
+      {
+        "position": 45,
+        "id": "history-france-civil-code",
+        "reason": "Направленная правка сузила область равенства, но формулировка раскрывает ключ. Сохранён baseline. Для новой содержательной попытки нужно отдельное разрешение.",
+        "evidence": "043-052-repair-initial.json"
+      },
+      {
+        "position": 80,
+        "id": "history-france-convention-action",
+        "reason": "Направленная правка устранила смысловой дубль, но пояснение к варианту «Нидерланды» не объясняет его и выдаёт место первой сборки. Сохранён baseline. Для новой содержательной попытки нужно отдельное разрешение.",
+        "evidence": "073-082-repair-initial.json"
+      }
+    ],
+    "status": "HOLD",
+    "topicSha256": "8c906f640630a4210b118b381944ae48b59a351b0bfd1ab06b94a42aa85f0ce3",
+    "checkedFreeze": 100,
+    "currentQa": {
+      "typecheck": "PASS",
+      "vitest": {
+        "outcome": "PASS",
+        "report": "current-vitest.json",
+        "passedTests": 19,
+        "suites": [
+          "tests/unit/catalog-topics.test.ts",
+          "tests/unit/content.test.ts",
+          "tests/unit/content-answer-notes.test.ts"
+        ]
+      },
+      "catalogFull": {
+        "outcome": "NotRun",
+        "reason": "Catalog test compares review metadata with current topic bytes. Metadata binding requires 100 independent exact FINAL PASS."
+      },
+      "fullSuite": "NotRun",
+      "playerAcceptance": "NotRun"
+    },
+    "nextTopic": "NotRun"
+  }
+}
