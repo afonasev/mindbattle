@@ -1,0 +1,138 @@
+{
+  "topicId": "ecology-environment",
+  "stage": "INITIAL_REPAIR",
+  "reviewer": "/root/reviewer",
+  "processRevision": "2026-10-25",
+  "reviewedAt": "2026-11-20T09:02:46.818Z",
+  "hashRule": "SHA-256 of UTF-8 JSON.stringify(card)",
+  "request": {
+    "path": "051-052-repair-candidates.json",
+    "sha256": "7c5c9acb770f1f8a2c4734cf8f31a429967855c7fc2d8cd89ea48631c5a68c7f"
+  },
+  "snapshots": [
+    {
+      "path": "051-055-initial.json",
+      "sha256": "bf8bb4fe1164e25ce9563e502d4ccf880730371e33deca1a3facee049d9e7d69"
+    },
+    {
+      "path": "053-054-repair-initial.json",
+      "sha256": "342e5a0e20b9f01c19011e639a6003441c26851faca9f4e985cc3e680b0cebd1"
+    },
+    {
+      "path": "051-052-repair-sources.json",
+      "sha256": "5328100c4819d1418a6fa5b2b42a2e876b9cb96bb9f68e6e35756215f008205b"
+    },
+    {
+      "path": "051-055-sources.json",
+      "sha256": "25bb8ffa32df0028929bad720bd847fe1bbf8de9e98288798949138219d588ed"
+    }
+  ],
+  "results": [
+    {
+      "position": 51,
+      "id": "ecology-environment-renewable-energy",
+      "preimageSha256": "a09269bd8ba32ed880aabd3085fd1a916924981797afa545da0458cbd40ed5eb",
+      "sha256": "ba299cd0b0c505cda95cca31608f723435370f4d97a50e57b3acf44bcb6e72dd",
+      "verdict": "PASS",
+      "scope": "full card, directed overlap repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "EIA относит биогаз из биомассы к возобновляемым источникам. Условие показывает замену ископаемого топлива без утверждения об эффективности котла. Справка HOLD №054 перечисляет солнце, ветер, воду и геотермальное тепло. В ней нет биогаза или органических отходов. energy-power-biogas-methane-digestion спрашивает о продукте сбраживания навоза. Здесь биогаз известен из условия и нужно классифицировать замену источника.",
+      "dependencyReview": {
+        "position": 54,
+        "id": "ecology-environment-public-transport",
+        "sha256": "a152426369d378dac35e564ba19581bf823c9bc6471f42e489e1ecd0cb1f3b9b",
+        "field": "answers[0].note",
+        "peerVerdict": "HOLD",
+        "status": "PASS_ON_CURRENT"
+      },
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Переход на возобновляемую энергию",
+          "source": "051-055-sources.json, EIA Types of Renewable Energy L281–300",
+          "detail": "Доступность природного потока ограничивает выработку даже у возобновляемых источников.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Повышение энергоэффективности",
+          "source": "051-055-sources.json, DOE Energy Efficiency vs Energy Intensity L7–20",
+          "detail": "DOE описывает энергоёмкость выплавки стали и объясняет её обратную связь с эффективностью той же технологии.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Использование общественного транспорта",
+          "source": "051-055-sources.json, DOT Momentum § Mode Shift L109–129",
+          "detail": "Министерство транспорта прямо включает паромы в общественный транспорт.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Лесовосстановление",
+          "source": "051-055-extra-sources.json, US Forest Service Grow New Trees and Forests L268–272",
+          "detail": "Лесовосстановление может создавать места обитания для видов, зависящих от молодого леса. Справка не описывает посадку после пожара.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "id": "ecology-environment-energy-efficiency",
+      "preimageSha256": "8a2339fbc00ffb9b5bd87cd2b2f7d18d7418bedbdd6780ddd60acf003f54eeaf",
+      "sha256": "9120968cd6635050a1633746b3003cf6f470f3a9d5c5babb469b9031df9aec9d",
+      "verdict": "PASS",
+      "scope": "full card, directed overlap repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "DOE определяет эффективность и через рост полезного результата при том же вводе энергии. Две лампы с одинаковой мощностью дают разный световой поток. Справка HOLD №054 описывает другую форму сравнения, ту же услугу при меньшем расходе. Она не сообщает, как сравнивать световой поток при одинаковой мощности. Карточки energy-power-watt-power-unit и energy-power-kilowatt-hour-energy проверяют расчёт энергии и единицы измерения, без сравнения световой отдачи.",
+      "dependencyReview": {
+        "position": 54,
+        "id": "ecology-environment-public-transport",
+        "sha256": "a152426369d378dac35e564ba19581bf823c9bc6471f42e489e1ecd0cb1f3b9b",
+        "field": "answers[1].note",
+        "peerVerdict": "HOLD",
+        "status": "PASS_ON_CURRENT"
+      },
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Переход на возобновляемую энергию",
+          "source": "051-055-sources.json, EIA Types of Renewable Energy L281–300",
+          "detail": "Геотермальная энергия входит в перечисленные возобновляемые источники.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Повышение энергоэффективности",
+          "source": "051-055-sources.json, DOE LED Basics L9–16",
+          "detail": "DOE подтверждает, что световая отдача моделей различается. Справка дополняет сценарий выбора более экономичного освещения.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Использование общественного транспорта",
+          "source": "051-055-sources.json, DOT Momentum § Mode Shift L120–129",
+          "detail": "DOT прямо рекомендует улучшать доступность остановок и станций как средство повышения привлекательности поездки.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Лесовосстановление",
+          "source": "051-055-sources.json, U.S. Forest Service What Is Reforestation? L2–12",
+          "detail": "Лесовосстановление помогает поддерживать функции водосборов.",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "dependencyReview053": {
+    "position": 58,
+    "id": "ecology-environment-rain-garden",
+    "sha256": "5a0fc36606046dc4e0ffe83c232b06187f8fb25b130ca2c1583f1c40294475bc",
+    "field": "answers[0].note",
+    "status": "PASS_ON_CURRENT",
+    "detail": "Оставшаяся справка №058 определяет общее понятие. В ней нет душевой лейки, расхода в единицу времени или объёма при той же длительности душа. Сценарий №053 проверяет применение понятия к конкретной сантехнике. Принятые №057 и №059 убрали прежнее общее определение и не дают ключ методом подстановки."
+  }
+}
