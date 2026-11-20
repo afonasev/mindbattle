@@ -302,6 +302,26 @@
       "id": "ecology-environment-fragmentation",
       "sha256": "e061d636a4d8b1c4f37e12eeb9ec7bd43cef99382d2bce8943b589a1723cc3a1",
       "finalEvidence": "061-070-final.json"
+    },
+    {
+      "id": "ecology-environment-anaerobic-digestion",
+      "sha256": "85fa26640dd0c525ced46bee177ea905f7a6bd8921a53c20e4429d04c0f320f1",
+      "finalEvidence": "071-080-final.json"
+    },
+    {
+      "id": "ecology-environment-granular-carbon",
+      "sha256": "6fd276eb4c46808d97c64e5694f0b04c5835ce556640e13faea5ce15deb7647f",
+      "finalEvidence": "071-080-final.json"
+    },
+    {
+      "id": "ecology-environment-wildlife-corridor",
+      "sha256": "840ea768c3774898f69a5c222c48efcae4d16cefe3fa2c3f9b4f35cf01e1ab9f",
+      "finalEvidence": "071-080-final.json"
+    },
+    {
+      "id": "ecology-environment-fish-passage",
+      "sha256": "395c471732bb43fa127ab6234fbc0cd873e28030d63919b6bf0112bd592dd469",
+      "finalEvidence": "071-080-final.json"
     }
   ],
   "remaining": [
@@ -317,15 +337,11 @@
     "ecology-environment-ecological-niche",
     "ecology-environment-ecotone",
     "ecology-environment-activated-sludge",
-    "ecology-environment-anaerobic-digestion",
     "ecology-environment-reverse-osmosis",
     "ecology-environment-air-stripping",
-    "ecology-environment-granular-carbon",
     "ecology-environment-producer-role",
     "ecology-environment-consumer-role",
     "ecology-environment-decomposer-role",
-    "ecology-environment-wildlife-corridor",
-    "ecology-environment-fish-passage",
     "ecology-environment-rain-barrel",
     "ecology-environment-citizen-science",
     "ecology-environment-food-chain",
@@ -363,7 +379,7 @@
     ],
     "status": "NotRun",
     "baseline": "PASS, 20/20 plus typecheck",
-    "currentAffected": "PASS, 18/18 content+answer-notes tests, through 070",
+    "currentAffected": "PASS, 18/18 content+answer-notes tests, through 080",
     "wholeTopicBinding": "NotRun, review metadata update requires all 100 current FINAL PASS",
     "finalTypecheckAndFourSuites": "NotRun, whole-topic completion pending",
     "diffCheck": {
@@ -388,9 +404,10 @@
     "042-044-affected-exit.json",
     "046-050-affected-exit.json",
     "051-060-affected-exit.json",
-    "061-070-affected-exit.json"
+    "061-070-affected-exit.json",
+    "071-080-affected-exit.json"
   ],
-  "currentTopicSha256": "23d5bc7482a321dc8062a0127584a9e792ebe3424e525f89670cb6c85921fcdb",
+  "currentTopicSha256": "403a9d87da32b708897e2a00894d4e5a0e71efbe319986179b64865ecb28dcfd",
   "reviewer": "/root/reviewer",
   "pilot": {
     "acceptedDelta": 2,
@@ -404,7 +421,7 @@
     "elapsedSecondsFromCandidateFileToInitialFinalReceipt": 366,
     "measurementMethod": "Filesystem modification time difference, includes waiting and dependencies; excludes initial read-only intake before interruption."
   },
-  "next": "Применить 075 и directed 072 после PASS. Сверить пакеты 076–085, которые закрывают часть зависимостей.",
+  "next": "Применить 048 после exact dependency PASS и 081/082 по INITIAL. После 083/084 направленной проверки замкнуть зависимости 058, 066, 068 и 076–078.",
   "researchAhead": {
     "packet": "011-018",
     "evidence": [
@@ -538,6 +555,86 @@
         "ecology-environment-ecological-niche"
       ],
       "next": "Сверить после применённого №066."
+    },
+    {
+      "id": "ecology-environment-activated-sludge",
+      "status": "HOLD_DEPENDENCY",
+      "candidateSha256": "670a91f2713518a76b57b16b7e749c90b1d2d6f1bc6434d32cb3b802f379cb54",
+      "wholeCardCredit": 0,
+      "evidence": "071-075-initial.json",
+      "blockedBy": [
+        98,
+        99,
+        100
+      ],
+      "reason": "Старые справки связывают активный ил с микробными хлопьями в аэрируемом резервуаре. Справка №072 уже обновлена."
+    },
+    {
+      "id": "ecology-environment-reverse-osmosis",
+      "status": "HOLD_DEPENDENCY",
+      "candidateSha256": "71fbbe54c61aea47262d1898f86feff3abe9c995b397651e66984c240b25de45",
+      "wholeCardCredit": 0,
+      "evidence": "071-075-initial.json",
+      "blockedBy": [
+        71,
+        100
+      ],
+      "reason": "Остались справки с прямым описанием давления и мембраны."
+    },
+    {
+      "id": "ecology-environment-air-stripping",
+      "status": "HOLD_DEPENDENCY",
+      "candidateSha256": "348819da13ff6510461fdbb8354b41702045321eeb66a28de7673eadad099fec",
+      "wholeCardCredit": 0,
+      "evidence": "071-075-initial.json",
+      "blockedBy": [
+        71,
+        73
+      ],
+      "reason": "Остались справки, которые раскрывают переход летучих веществ из воды в воздух."
+    },
+    {
+      "id": "ecology-environment-producer-role",
+      "status": "HOLD_DEPENDENCY",
+      "candidateSha256": "b8e336cdb1553d68e54316d8e3fc8f1abb7ab42be409647cd468a6ca2e348d97",
+      "wholeCardCredit": 0,
+      "evidence": "076-080-initial.json",
+      "blockedBy": [
+        77,
+        78,
+        83,
+        84
+      ],
+      "reason": "Прямые определения продуцента в старых справках; нужен пакет с новыми пищевыми карточками."
+    },
+    {
+      "id": "ecology-environment-consumer-role",
+      "status": "HOLD_DEPENDENCY",
+      "candidateSha256": "afcd64f153c48c37de4e806b5fe543021aa366713cf501036f39c360078ddf95",
+      "wholeCardCredit": 0,
+      "evidence": "076-080-initial.json",
+      "blockedBy": [
+        76,
+        78,
+        84
+      ],
+      "reason": "Прямые определения консумента в старых справках; нужен совместный пакет."
+    },
+    {
+      "id": "ecology-environment-decomposer-role",
+      "status": "HOLD_DEPENDENCY",
+      "candidateSha256": "63c0a233c5106ddb5456c26b207f3ba17719c46b21ad327453ea9825eb6c8b67",
+      "wholeCardCredit": 0,
+      "evidence": "078-079-repair-initial.json",
+      "blockedBy": [
+        76,
+        77,
+        83,
+        84
+      ],
+      "reason": "Направленная правка прошла, ожидается совместное применение пищевого пакета.",
+      "usedFixCycles": 1,
+      "remainingFixCycles": 0
     }
   ],
   "contextHandoff": {
@@ -579,7 +676,7 @@
       "status": "READONLY ACK"
     }
   },
-  "acceptedCount": 59,
+  "acceptedCount": 63,
   "reviewerOwnershipReleased": "011-013-019-020-final.json",
-  "currentWork": "59 полных PASS. №066 и №068 ждут применения зависимых карточек. 071–075 INITIAL получен, 076–080 INITIAL в работе."
+  "currentWork": "63 полных PASS. 048 получил directed PASS после 079, предстоит применение и FINAL. №081–085 INITIAL получен, 083/084 направленная проверка в работе."
 }
