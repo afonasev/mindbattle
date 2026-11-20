@@ -104,6 +104,11 @@
       "finalEvidence": "011-013-019-020-final.json"
     },
     {
+      "id": "ecology-environment-evapotranspiration",
+      "sha256": "202f43caca554387c09db3720b5b2628a02a7cddaab1bdf4eec7217c38ff600d",
+      "finalEvidence": "020-fao-final.json"
+    },
+    {
       "id": "ecology-environment-bod",
       "sha256": "002878ddd1989479256f3cd26c8b9dbf676116fe66ea6ee579565ac1f5d39a08",
       "finalEvidence": "authorized-hold-repair-final.json"
@@ -504,9 +509,7 @@
       "finalEvidence": "071-073-074-097-100-final.json"
     }
   ],
-  "remaining": [
-    "ecology-environment-evapotranspiration"
-  ],
+  "remaining": [],
   "fullQA": "NotRun",
   "gameRun": "NotRun",
   "integration": "Not integrated",
@@ -521,17 +524,18 @@
       "npm run typecheck",
       "npx vitest run tests/unit/catalog-topics.test.ts tests/unit/content.test.ts tests/unit/content-answer-notes.test.ts tests/unit/catalog-full.test.ts --maxWorkers=1 --reporter=json"
     ],
-    "status": "NotRun",
+    "status": "PASS",
     "baseline": "PASS, 20/20 plus typecheck",
-    "currentAffected": "PASS, 18/18 content and answer notes after authorized HOLD repairs",
-    "wholeTopicBinding": "NotRun, review metadata update requires all 100 current FINAL PASS",
-    "finalTypecheckAndFourSuites": "NotRun, whole-topic completion pending",
+    "currentAffected": "PASS, 20/20 in four authorized content files",
+    "wholeTopicBinding": "PASS, 100 exact CURRENT FINAL PASS; record bound to topic bytes",
+    "finalTypecheckAndFourSuites": "PASS, typecheck and 20/20 Vitest tests",
     "diffCheck": {
       "rawEvidence": "Whitespace findings in immutable captured HTML and raw baseline log, retained byte-exact.",
       "authoredTopicJsonAndSourceText": "PASS, git diff HEAD^ HEAD --check filtered to authored JSON/topic/extracted text",
       "sourceByteIntegrity": "HTML captures preserved, no normalization performed",
       "latest": "PASS, git diff --cached --check on the files in the authorized HOLD follow-up"
-    }
+    },
+    "finalEvidence": "final-qa.json"
   },
   "interruptedReviewer": {
     "name": "/root/independent_review",
@@ -557,7 +561,7 @@
     "097-100-affected-exit.json",
     "authorized-hold-affected-exit.json"
   ],
-  "currentTopicSha256": "9ba27fc16a089bfea98414b92cea8a4b8c60ca1dfbcc5f0f8e26f1fab931fb8e",
+  "currentTopicSha256": "e6e8a01e7b0711ea36d33b242987c816b800ee77c47cc385d1c1408afcf4f9d3",
   "reviewer": "/root/reviewer",
   "pilot": {
     "acceptedDelta": 2,
@@ -571,7 +575,7 @@
     "elapsedSecondsFromCandidateFileToInitialFinalReceipt": 366,
     "measurementMethod": "Filesystem modification time difference, includes waiting and dependencies; excludes initial read-only intake before interruption."
   },
-  "next": "Закрыть оставшиеся HOLD при наличии нового основания. Привязать итоговый отчёт и выполнить разрешённые проверки после 100 точных FINAL PASS.",
+  "next": "Продолжить согласованную очередь в отдельном чате после READONLY ACK.",
   "researchAhead": {
     "packet": "011-018",
     "evidence": [
@@ -585,28 +589,15 @@
   "ownership": {
     "currentOwnerThreadId": "01a1f80b-3413-7803-9fbe-d2c3e2ed69a0",
     "previousOwnerThreadId": "01a1da14-270f-71f3-a42d-f35895c4c5bb",
-    "stage": "Authorized follow-up complete; unresolved HOLD retained",
+    "stage": "Complete; local topic evidence retained and reviewer released",
     "previousReviewer": "/root/ecology_reviewer",
     "previousReviewerReleased": true,
     "replacementReviewerAllowedAfterRelease": true,
     "reviewer": "/root/reviewer",
     "reviewerReleased": true,
-    "lastFinalEvidence": "authorized-hold-repair-final.json"
+    "lastFinalEvidence": "020-fao-final.json"
   },
-  "holds": [
-    {
-      "id": "ecology-environment-evapotranspiration",
-      "status": "HOLD_SOURCE",
-      "evidence": "020-021-source-holds.json",
-      "boundedRepair": "019-020-candidates.json",
-      "wholeCardCredit": 0,
-      "additionalSourceEvidence": "authorized-hold-repair-sources.json",
-      "reason": "Дополнительный запрос к USGS завершился тайм-аутом. Полный контекст по исходному тезису не получен.",
-      "authorizedAdditionalSourceAttempts": 1,
-      "usedAdditionalSourceAttempts": 1,
-      "remainingAdditionalSourceAttempts": 0
-    }
-  ],
+  "holds": [],
   "contextHandoff": {
     "reason": "Long-running author/reviewer source contexts approach session capacity. Finish current applied slice, retain a single successor and stop old control.",
     "successorThreadId": "01a1f80b-3413-7803-9fbe-d2c3e2ed69a0",
@@ -631,9 +622,9 @@
       "publication": "Not authorized",
       "reviewMetadata": "Only after 100 independent FINAL PASS at exact CURRENT hashes"
     },
-    "next": "Закрыть оставшиеся HOLD при наличии нового основания. Привязать итоговый отчёт и выполнить разрешённые проверки после 100 точных FINAL PASS.",
+    "next": "Продолжить согласованную очередь в отдельном чате после READONLY ACK.",
     "sourceReuse": "Saved raw sources are JSON-encoded strings, not MCP content objects. Use JSON.parse(file). Public EPA main HTML extraction in sources/*.txt. Native source attempts/alternatives are immutable.",
-    "sourceAttempts": "Historical attempts in 020-021-source-holds.json; separately authorized follow-up recorded in authorized-hold-repair-sources.json. The remaining source fence applies to 020.",
+    "sourceAttempts": "История попыток по 020 и 021 сохранена в 020-021-source-holds.json, authorized-hold-repair-sources.json и 020-fao-source.json.",
     "futureTopic": "Only after all 100 ecology cards have independent current-hash FINAL PASS and binding/checks succeed, choose one free topic outside exact2000 and launch it by READONLY ACK→START as original user ordered.",
     "savedContentCommit": "6960de20b283975330b7e646aae984946151e35c",
     "reviewerState": "Рецензент завершил FINAL последнего пакета и освободил свою роль. Полные текущие PASS повторно не проверялись.",
@@ -646,18 +637,17 @@
       "status": "READONLY ACK"
     }
   },
-  "acceptedCount": 99,
-  "reviewerOwnershipReleased": "authorized-hold-repair-final.json",
-  "currentWork": "99 из 100 карточек получили независимый FINAL PASS на применённых хешах. Открытых HOLD: 1.",
+  "acceptedCount": 100,
+  "reviewerOwnershipReleased": "020-fao-final.json",
+  "currentWork": "100 независимых FINAL PASS на применённых хешах. Метаданные темы привязаны. Typecheck и 20 профильных тестов прошли.",
   "finalization": {
-    "state": "HOLD",
-    "wholeTopicMetadata": "NotRun",
+    "state": "COMPLETE",
+    "wholeTopicMetadata": "PASS",
     "reason": "Полная привязка отчёта требует 100 независимых FINAL PASS на применённых хешах.",
-    "missingPositions": [
-      20
-    ],
+    "missingPositions": [],
     "authorizedIndependentWorkComplete": true,
-    "noIntegrationVerified": true
+    "noIntegrationVerified": true,
+    "qaEvidence": "final-qa.json"
   },
   "followUpAuthorization": {
     "additionalDirectedCycles": [
@@ -690,5 +680,25 @@
       45,
       54
     ]
+  },
+  "lastSourceRetry": {
+    "position": 20,
+    "source": "020-fao-source.json",
+    "candidate": "020-fao-candidate.json",
+    "initial": "020-fao-initial.json",
+    "applied": "020-fao-applied.json",
+    "final": "020-fao-final.json",
+    "previousHold": {
+      "id": "ecology-environment-evapotranspiration",
+      "status": "HOLD_SOURCE",
+      "evidence": "020-021-source-holds.json",
+      "boundedRepair": "019-020-candidates.json",
+      "wholeCardCredit": 0,
+      "additionalSourceEvidence": "authorized-hold-repair-sources.json",
+      "reason": "Дополнительный запрос к USGS завершился тайм-аутом. Полный контекст по исходному тезису не получен.",
+      "authorizedAdditionalSourceAttempts": 1,
+      "usedAdditionalSourceAttempts": 1,
+      "remainingAdditionalSourceAttempts": 0
+    }
   }
 }
