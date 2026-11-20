@@ -1,0 +1,155 @@
+{
+  "topicId": "ecology-environment",
+  "stage": "INITIAL_REPAIR",
+  "reviewer": "/root/reviewer",
+  "processRevision": "2026-10-25",
+  "reviewedAt": "2026-11-20T08:29:47.146Z",
+  "hashRule": "SHA-256 of UTF-8 JSON.stringify(card)",
+  "request": {
+    "path": "023-025-repair-candidates.json",
+    "sha256": "28081c93f84f661cf03bfa474f32e73170745dc71a634fbe2ad0fe9e366e9593"
+  },
+  "snapshots": [
+    {
+      "path": "023-025-initial.json",
+      "sha256": "ef6bc450caec04293543927b022b8b474f55c6a7cffb69ff5e9310b7d819cb9f"
+    },
+    {
+      "path": "023-025-sources.json",
+      "sha256": "becbfead8010a57f916ad99b0abc3f7c35f18676c2b51c7c6a35acb593e2a4a3"
+    },
+    {
+      "path": "025-lake-metrics-context.json",
+      "sha256": "f0c338849e645bea151ac6e36ac7a6c1058b97996c53736d7c4a4b6535bfd196"
+    },
+    {
+      "path": "025-index-alternatives-context.json",
+      "sha256": "933e035a777fce5a4b4ee93876d15f7aa5321a91c0bd91ce0a0ef4622942f152"
+    }
+  ],
+  "results": [
+    {
+      "position": 23,
+      "id": "ecology-environment-ld50",
+      "preimageSha256": "e0dd8d8da10be2367e8e1e4d8aa36885b7b41e54874500751450956970793ae7",
+      "sha256": "0aecc60e8f8519c96548545733798a71c05ecfe27aab6edfa28dca6e90598953",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "detail": "Справки теперь называют тип измерения и приводят проверяемый пример для каждого сокращения. Разовая доза остаётся однозначным критерием для LD50.",
+      "dependencyReview": "Справка LC50 описывает концентрацию и летальность в рыбьем тесте. №024 спрашивает о дозе без вреда. Перекрёстного определения правильного ответа нет.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "LC50",
+          "source": "023-025-sources.json, EPA Effects Characterization L103–109",
+          "detail": "Справка связывает LC50 с летальностью и концентрацией вещества в воде. EPA подтверждает обе части и долю в 50%.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "LD50",
+          "source": "023-025-sources.json, EPA Effects Characterization L78–87",
+          "detail": "EPA приводит виргинскую куропатку и крякву в качестве примеров. Справка о выборе вида дополняет определение LD50.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "NOAEC",
+          "source": "023-025-sources.json, EPA Effects Characterization L80–87",
+          "detail": "NOAEC выражают концентрацией. В тесте на размножение птиц учитывают выживание потомства. Справка даёт пример параметра, по которому определяют этот показатель.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "EC50",
+          "source": "023-025-sources.json, EPA Effects Characterization L103–109",
+          "detail": "EPA подтверждает, что тест на дафниях может определять концентрацию, обездвиживающую половину особей. В справке указан конкретный измеряемый эффект.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "id": "ecology-environment-noael",
+      "preimageSha256": "d5893d95a28ac51830c89b78b2da5ac591722fd1f39169ba36eb9d8354426ee1",
+      "sha256": "9a38717ccd6c1f32e1de2c088fcaebcaf3a3ee68913c870cfdf9ebb72241b702",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "detail": "Вторая фраза объяснения теперь однозначно называет 3 мг/кг наибольшей дозой без наблюдаемого вреда. Справки связывают LC50 и NOAEC с концентрацией и объясняют ADI через допустимое суточное поступление. Определение порога NOAEL не повторяется в справках №023.",
+      "dependencyReview": "Справка LC50 в №024 не сообщает ни долю погибших, ни связь с разовой дозой. Справка NOAEC в №023 не формулирует порог без наблюдаемого вреда, по которому решают №024.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "LC50",
+          "source": "023-025-sources.json, EPA Effects Characterization L103–109",
+          "detail": "Источник подтверждает острую токсичность, концентрацию и продолжительность типичного теста в 96 часов. Справка объясняет категорию показателя.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "NOAEC",
+          "source": "023-025-sources.json, EPA Effects Characterization L80–87",
+          "detail": "Подтверждены концентрация и применение в репродуктивном тесте на птицах.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "NOAEL",
+          "source": "023-025-sources.json, EFSA NOAEL L141–153",
+          "detail": "EFSA использует показатель как исходную величину для оценки риска. Справка дополняет разбор испытанных доз.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "ADI",
+          "source": "023-025-sources.json, EFSA ADI L139–150",
+          "detail": "Справка определяет ADI через ежедневное поступление в течение жизни без существенного риска для здоровья. EFSA приводит именно такую оценку.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "id": "ecology-environment-trophic-state-index",
+      "preimageSha256": "541f1354d16ed687fd9ac4002dfde0f62e382c072ef807833e645a1c3a9eb405",
+      "sha256": "c23ac232b4ce282ad2a79d32db1eb5bfa24b90b10183aab6e9f01a49a4d85729",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "detail": "Все четыре варианта теперь индексы водной среды. Индекс Лилли и Мейсона использует сходные исходные данные, поэтому игроку нужно знать свойство шкалы Карлсона. Справки о водотоках и донных организмах подтверждены источниками и не сообщают количественное правило шкалы.",
+      "dependencyReview": "№021 и №050 не дают шаг шкалы Карлсона. rivers-lakes-mesotrophic-intermediate проверяет другой показатель и больше не делит с №025 ни варианты, ни справки. Справка об индексе Шеннона не называет формулу или критерии из №047 ecology-environment-shannon-index. Карлсон в теме inventions-technology — Честер, автор другого изобретения.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Индекс качества воды Лилли и Мейсона",
+          "source": "025-lake-metrics-context.json, USGS OFR 2006-1080 L670–685",
+          "detail": "Индекс Лилли и Мейсона разработали по летним измерениям фосфора, хлорофилла и прозрачности в озёрах Висконсина. Справка указывает сезон без подсказки к правилу удвоения.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Индекс биологической целостности",
+          "source": "025-index-alternatives-context.json, EPA Fish Protocols §8.3.1 L51–56, L137–145, L173–176",
+          "detail": "Протокол EPA включает число и состав чувствительных рыб в критерии для водотоков. Локальный выбор критериев подтверждает оговорку «могут».",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Индекс трофического состояния",
+          "source": "025-lake-metrics-context.json, Carlson 1977 Abstract L79–82",
+          "detail": "Три указанных в статье измерения дают способы рассчитать индекс. Справка добавляет способ его получения.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Индекс Шеннона",
+          "source": "025-index-alternatives-context.json, EPA Decision Document L1621–1626, L1645–1651",
+          "detail": "Документ EPA применяет индекс Шеннона к данным о донных сообществах. Справка указывает область применения и не раскрывает сочетание числа видов с равномерностью в ключе №047.",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ]
+}
