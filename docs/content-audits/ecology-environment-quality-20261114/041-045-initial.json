@@ -1,0 +1,257 @@
+{
+  "topicId": "ecology-environment",
+  "stage": "INITIAL",
+  "reviewer": "/root/reviewer",
+  "processRevision": "2026-10-25",
+  "reviewedAt": "2026-11-20T08:45:43.707Z",
+  "hashRule": "SHA-256 of UTF-8 JSON.stringify(card)",
+  "request": {
+    "path": "041-045-candidates.json",
+    "sha256": "ac11d1822a51bc606f825ca8b1208e63cb654a699a47bab79bb029466fc3229f"
+  },
+  "snapshots": [
+    {
+      "path": "041-045-sources.json",
+      "sha256": "7c779fa4d54acd92d9fafba7243d4aa814b14ac837e89e46e9643b582d0b7a0e"
+    },
+    {
+      "path": "026-030-sources.json",
+      "sha256": "72e7d99ebddcd6ce90afef7df4440fedf2e048856f7f7d0a205b1c71610df25f"
+    },
+    {
+      "path": "025-lake-metrics-context.json",
+      "sha256": "f0c338849e645bea151ac6e36ac7a6c1058b97996c53736d7c4a4b6535bfd196"
+    },
+    {
+      "path": "038-040-repair-initial.json",
+      "sha256": "c0fad573220ac613dc29e2cea47ae70187bf9c92f39e0afa918ea3d8148135c4"
+    }
+  ],
+  "results": [
+    {
+      "position": 41,
+      "id": "ecology-environment-ground-level-ozone",
+      "preimageSha256": "cc02da250bd376c8f4616c59b0e7c6092c1d0e5f0c5db3904456913379865114",
+      "sha256": "8f5970b0142e3edec666613a29cb313607b0a011d4676b10c1fb9c433f41d273",
+      "verdict": "REVISE",
+      "scope": "full card",
+      "hashAndFrozen": "PASS",
+      "detail": "EPA подтверждает механизм образования озона из оксидов азота и летучих органических соединений на свету. Газообразные дистракторы правдоподобны, язык согласован с вариантами. Справка неизменяемого №040 связывает сам ключ с фотохимическими реакциями и даёт прямой путь к ответу этой версии. Нужен другой проверяемый признак, который не выводится из этой справки.",
+      "peerCheck": "№032 проверяет видимую городскую дымку, а №041 — образование газа. Стратосферные карточки polar-regions проверяют разрушение озона и не описывают этот механизм. №040 answers[1].note даёт точный термин и прямой признак фотохимии.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Диоксид серы",
+          "source": "026-030-sources.json, EPA Air Pollution L18–38",
+          "detail": "EPA связывает диоксид серы с усилением симптомов астмы.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Диоксид азота",
+          "source": "026-030-sources.json, EPA Air Pollution L18–38",
+          "detail": "EPA перечисляет стандарты качества атмосферного воздуха для диоксида азота.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Приземный озон",
+          "source": "041-045-sources.json, EPA Ground-level Ozone L27–34",
+          "detail": "Источник подтверждает повреждение чувствительной растительности в период роста.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Монооксид углерода",
+          "source": "026-030-sources.json, EPA Air Pollution L18–38",
+          "detail": "Речь об угарном газе CO. EPA описывает его стандарты качества воздуха и отслеживание соответствия им.",
+          "verdict": "PASS"
+        }
+      ],
+      "incomingDependencies": [
+        {
+          "position": 40,
+          "id": "ecology-environment-agricultural-runoff",
+          "sha256": "b34eca2e8872bcc12cc4624718289913d81f13546c802d53befa00ec413fa842",
+          "field": "answers[1].note",
+          "status": "HOLD_DEPENDENCY",
+          "resolution": "retarget candidate without modifying peer"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "id": "ecology-environment-particulate-matter",
+      "preimageSha256": "67cf930d0077ae1375cf2b640cf13a6a3a3bb61e54e21e9164709c19c28ea5cd",
+      "sha256": "5fa7c6ab401edeadfb40edf49cd076f5f436710f8b0b2ac82b68fa48b15f6784",
+      "verdict": "REVISE",
+      "scope": "full card",
+      "hashAndFrozen": "PASS",
+      "detail": "EPA подтверждает обозначение PM₂․₅, размер и наличие капель. Русское название «твёрдые частицы» в ключе уточнено объяснением. Сажа и капли уже в условии исключают три газовых варианта, поэтому игроку не требуется знание обозначения, а уровень medium не подтверждается. Убрать из условия прямое указание на тип частиц.",
+      "peerCheck": "№032 проверяет смог, №043 — класс органических веществ, cars-road-transport-dpf-traps-soot — устройство для улавливания сажи. Они не называют фракцию PM₂․₅. Справки про мелкие частицы в №043 и о диоксиде азота в №041 не раскрывают обозначение.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Летучие органические соединения",
+          "source": "041-045-sources.json, EPA VOC Impact L24–41",
+          "detail": "Копировальные аппараты и принтеры названы источниками выбросов в помещении.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Оксиды азота",
+          "source": "041-045-sources.json, EPA PM Basics L26–35; 026-030-sources.json, EPA Air Pollution L18–38",
+          "detail": "Источники подтверждают выбросы оксидов азота от промышленного и транспортного сгорания топлива.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Твёрдые частицы",
+          "source": "041-045-sources.json, EPA PM Basics L26–35",
+          "detail": "Строительные площадки названы источниками прямых выбросов взвешенных частиц. Справка относится к группе в целом.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Диоксид серы",
+          "source": "026-030-sources.json, EPA Air Pollution L18–38",
+          "detail": "EPA перечисляет стандарт качества наружного воздуха для диоксида серы.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "id": "ecology-environment-volatile-organics",
+      "preimageSha256": "83da5df66059ceb72355699c51a946ff02872ff6d4e09b1f443c98e3725d5f40",
+      "sha256": "cd18c4a0d1b7882052c703a0f292f20b9d93a700c5f1e4f434596a4d90080c61",
+      "verdict": "REVISE",
+      "scope": "full card",
+      "hashAndFrozen": "PASS",
+      "detail": "EPA подтверждает выделение ЛОС из красок, растворителей и чистящих средств. Варианты согласованы грамматически. «Пары углеродсодержащих веществ» практически расшифровывает ключ и исключает все другие варианты без знаний о конкретных источниках. Справка неизменяемого №040 уже называет переход в газовую фазу. Лучше проверять классификацию нескольких подтверждённых EPA веществ в заданном контексте.",
+      "peerCheck": "№041 обсуждает образование озона, а laboratories-measurement-gas-chromatography проверяет метод определения состава летучих веществ. Справки №042 и №044 дают офисный пример, не повторяя лак или чистящее средство. №040 answers[2].note даёт переход в газовую фазу как отличительный признак и прямо подсказывает текущую формулировку.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Приземный озон",
+          "source": "041-045-sources.json, EPA Ground-level Ozone L18–22",
+          "detail": "EPA подтверждает, что ветер переносит озон далеко от города. В справке нет фотохимического механизма из №041.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Твёрдые частицы",
+          "source": "041-045-sources.json, EPA PM Basics L33–36",
+          "detail": "Мелкая фракция проникает глубоко в лёгкие. Справка не расшифровывает обозначение PM₂․₅.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Летучие органические соединения",
+          "source": "041-045-sources.json, EPA VOC Impact L14–24, L81–84",
+          "detail": "Повышенная концентрация может сохраняться после применения некоторых продуктов. Справка дополняет случаи выделения из продуктов.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Диоксид серы",
+          "source": "041-045-sources.json, EPA PM Basics L26–35",
+          "detail": "Диоксид серы назван предшественником взвешенных частиц.",
+          "verdict": "PASS"
+        }
+      ],
+      "incomingDependencies": [
+        {
+          "position": 40,
+          "id": "ecology-environment-agricultural-runoff",
+          "sha256": "b34eca2e8872bcc12cc4624718289913d81f13546c802d53befa00ec413fa842",
+          "field": "answers[2].note",
+          "status": "HOLD_DEPENDENCY",
+          "resolution": "retarget candidate without modifying peer"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "id": "ecology-environment-persistent-pollutants",
+      "preimageSha256": "4b4cd71e43b4bef7e9b3ef620e68571dc7727322d541d76efe8cd686624740ed",
+      "sha256": "5bb513d5db69443ad822a5e80d5a912fbd54fa2c4535e11b1648c3e91d53997e",
+      "verdict": "PASS",
+      "scope": "full card",
+      "hashAndFrozen": "PASS",
+      "detail": "EPA перечисляет альдрин, мирекс и ПХБ среди первоначальных веществ Стокгольмской конвенции. Игроку нужно знать сферу конкретной конвенции или класс веществ. Похожие варианты правдоподобны, а по форме ключ не выделяется. Два предложения объясняют связь и экологическое свойство.",
+      "peerCheck": "№013 спрашивает об изменении концентрации загрязнителя между уровнями пищевой цепи. №044 не называет ключевой термин и не объясняет рост концентрации по уровням. polar-regions про озон проверяет регион и механизм на облаках. Иного вопроса по первоначальному списку Стокгольмской конвенции не найдено.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Тяжёлые металлы",
+          "source": "026-030-sources.json, EPA Lead in Soil L6, L12–16",
+          "detail": "Свинец может оставаться в почве после исчезновения исходного источника.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Озоноразрушающие вещества",
+          "source": "041-045-sources.json, EPA Basic Ozone Layer Science § II Ozone Depletion",
+          "detail": "EPA прямо подтверждает высвобождение хлора из некоторых веществ под действием ультрафиолета в стратосфере.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Летучие органические соединения",
+          "source": "041-045-sources.json, EPA VOC Impact L24–41",
+          "detail": "EPA приводит офисную копировальную технику как источник ЛОС. Справка не повторяет конкретные вещества или использование лаков из №043.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Стойкие органические загрязнители",
+          "source": "041-045-sources.json, EPA POPs L27–46",
+          "detail": "Конвенция предусмотрела научную оценку, после которой перечень расширялся. Это отдельный исторический факт.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "id": "ecology-environment-microplastics",
+      "preimageSha256": "981cbd1dc4cee9d57be2a4f4227149749411b17cbfa3ff71c8a94276ce172873",
+      "sha256": "6de29bfc3555e57f911685c2fa5aefa8f1f9ac1a9c962c903cb1c82898645a69",
+      "verdict": "REVISE",
+      "scope": "full card",
+      "hashAndFrozen": "PASS",
+      "detail": "Размер и происхождение соответствуют вторичному микропластику по EPA. Два миллиметра отличают вариант от нанопластика, а происхождение из ткани помогает исключить грунт и органический детрит. Источник говорит о синтетических волокнах в целом, без названия полиэстера. Связка вопроса о волокне из ткани и объяснения о синтетическом полимере прямо раскрывает fashion-polyester-synthetic. Нужен независимый материал или объяснение без этой связи.",
+      "peerCheck": "fashion-polyester-synthetic спрашивает, какое волокно одежды получают как синтетический полимер, и проверяет точный ответ «Полиэстер». №045 сообщает этот ответ в объяснении, а вопрос называет ткань. materials-pet-bottle проверяет код PET, которого в №045 нет. №030 спрашивает о категории морского мусора, а не о размере речных волокон.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Минеральная взвесь",
+          "source": "025-lake-metrics-context.json, USGS OFR L637–639",
+          "detail": "Взвешенный грунт влияет на прозрачность. В rivers-lakes-mesotrophic-intermediate этот эффект уже дан в вопросе, а ответ требует знать назначение хлорофилла.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Нанопластик",
+          "source": "041-045-sources.json, EPA Microplastics Research L13–18",
+          "detail": "EPA подтверждает, что нанопластик нельзя увидеть невооружённым глазом. По определению EPA два миллиметра лежат вне этого подмножества микропластика.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Органический детрит",
+          "source": "041-045-sources.json, NOAA Estuary Glossary L143",
+          "detail": "Детрит включает отмершее и разлагающееся органическое вещество.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Микропластик",
+          "source": "041-045-sources.json, EPA Microplastics Research L18–28",
+          "detail": "EPA описывает извлечение и анализ микропластика в воде и донных осадках.",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ]
+}
