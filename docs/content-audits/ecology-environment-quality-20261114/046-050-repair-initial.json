@@ -1,0 +1,179 @@
+{
+  "topicId": "ecology-environment",
+  "stage": "INITIAL_REPAIR",
+  "reviewer": "/root/reviewer",
+  "processRevision": "2026-10-25",
+  "reviewedAt": "2026-11-20T08:52:57.970Z",
+  "hashRule": "SHA-256 of UTF-8 JSON.stringify(card)",
+  "request": {
+    "path": "046-050-repair-candidates.json",
+    "sha256": "187f385d35cfd80b7b83a9c3307407ce3a9ac4ee468f11b7c84cd67299efe00f"
+  },
+  "snapshots": [
+    {
+      "path": "046-050-initial.json",
+      "sha256": "17b41d3ec7aca19d3de2042df4bec238e570d01af9f77338cad33b571933397a"
+    },
+    {
+      "path": "046-050-sources.json",
+      "sha256": "6a5d00236d576f7c0acf5d2ea2b272454745e69b6d51dec9db441de2835a9ce6"
+    },
+    {
+      "path": "046-050-repair-sources.json",
+      "sha256": "808ee9cc71b5881877418c792bfba9b0cb0e7eb3c768b7f7d716631e110b33eb"
+    },
+    {
+      "path": "051-055-sources.json",
+      "sha256": "25bb8ffa32df0028929bad720bd847fe1bbf8de9e98288798949138219d588ed"
+    },
+    {
+      "path": "026-030-sources.json",
+      "sha256": "72e7d99ebddcd6ce90afef7df4440fedf2e048856f7f7d0a205b1c71610df25f"
+    },
+    {
+      "path": "036-040-sources.json",
+      "sha256": "d3c035fb5cc19d6bf42f072a06f495ebaca6a635cc59f50d7583fed263f01618"
+    }
+  ],
+  "results": [
+    {
+      "position": 46,
+      "id": "ecology-environment-species-richness",
+      "preimageSha256": "a0ca627b42bad7b4cca92dc44601fc09d2575cf92a3ac0a04f4035a7b8a40fbb",
+      "sha256": "5c374e90a72127abde0b35594f0f21224d7cd7bfbaba4ee914d174bbf06e9358",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "Новая разбивка на предложения грамматически согласована. Состав проб равен 10/10/10 и 28/1/1. Три вида присутствуют в обеих, а доли и производные индексы различаются. Все остальные поля совпадают с INITIAL.",
+      "peerCheck": "№047 проверяет отрицательную сумму с логарифмами и не спрашивает выбор по двум наборам численности. Пример применения индекса в справке не раскрывает формулу №047.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Видовое богатство",
+          "source": "025-index-alternatives-context.json, EPA Fish Protocols L51–54, L62–66",
+          "detail": "EPA приводит число местных видов рыб как показатель богатства отдельной группы.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Индекс Шеннона",
+          "source": "025-index-alternatives-context.json, EPA Decision Document L1621–1626, L1645–1651",
+          "detail": "EPA подтверждает применение индекса Шеннона к донным сообществам.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Индекс Симпсона",
+          "source": "046-050-sources.json, NIST Simpson Index § Description, § Note",
+          "detail": "NIST приводит формулу и отмечает, что в разных областях используют ещё иные формы.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Выравненность видов",
+          "source": "046-050-sources.json, NIST Shannon Index L14–19",
+          "detail": "При равных долях выравненность максимальна. В двух пробах из условия доли различаются.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "id": "ecology-environment-carbon-footprint",
+      "preimageSha256": "4e89afd32b8f8a500a408342ae87f60d30a7e74609d54f5918168b66169028ad",
+      "sha256": "0317d4bb77a4936339e5093483a43f6754b90c9897179d6da01b0feae2008515",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "Одинаковые выпуск и потребление электричества не дают основания снизиться энергоёмкости или объёму закупки. Снижение удельных выбросов поставщика меняет косвенные выбросы фабрики. EPA включает их в углеродный след. Четыре хозяйственных показателя теперь правдоподобны, а выбор требует отличить собственные выбросы от косвенных.",
+      "peerCheck": "Старые №046/047/048 сообщают об учёте прямых и косвенных выбросов, но не объясняют, какие выбросы меняются при смене поставщика. В новом условии нет общей дефиниции. №052 о меньшем расходе энергии проверяет другую причинную связь. Без изменения энергозатрат энергоёмкость не снижается по причине из сценария.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Энергоёмкость продукции",
+          "source": "051-055-sources.json, DOE Energy Efficiency vs Energy Intensity L7–20",
+          "detail": "DOE показывает, как выразить энергоёмкость в энергии на тонну стали.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Прямые выбросы парниковых газов",
+          "source": "046-050-repair-sources.json, EPA Climate Glossary L82–84",
+          "detail": "Сжигание топлива в собственном источнике образует прямые выбросы. Справка не объясняет выбросы поставщика электричества.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Углеродный след",
+          "source": "046-050-repair-sources.json, EPA Climate Glossary L73–84",
+          "detail": "EPA описывает пересчёт выбросов разных газов в эквивалент углекислого газа.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Объём закупленной электроэнергии",
+          "source": "051-055-sources.json, DOE Energy Efficiency vs Energy Intensity L17–20",
+          "detail": "EPA и DOE выражают потребление энергии в единицах мощности, умноженной на время. Мегаватт-час в примере DOE равен тысяче киловатт-часов.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "id": "ecology-environment-tmdl",
+      "preimageSha256": "be1f57b27b011eb945c4b13bcf3d8cd2cd13a5763726174b842773ff9406118d",
+      "sha256": "0da75a2d4132e7e3db77a0b97d6e33c1a22b7d19fa009d7b8bdfaa97adc78249",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "EPA прямо приводит сумму распределений WLA и LA с запасом MOS. WQS, NPDES и SWMP обозначают самостоятельные инструменты регулирования, а не эту формулу. Игроку нужно знать конкретный механизм оценки нагрузки. Аббревиатуры в справках объяснены. Уровень hard подтверждён.",
+      "peerCheck": "Неизменённый №021 называет допустимую суточную нагрузку, но не связывает с TMDL три компонента WLA, LA, MOS. №036/037 проверяют виды источников, №090 — название защитных мер в NPDES. Справка SWMP не даёт термин этих мер.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "WQS",
+          "source": "026-030-sources.json, EPA Water Quality Criteria L5, L19–21",
+          "detail": "Стандарты качества воды защищают водных животных в зависимости от концентраций вещества и времени воздействия.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "NPDES",
+          "source": "036-040-sources.json, EPA Municipal Wastewater L20–25",
+          "detail": "NPDES регулирует разрешения на сбросы и устанавливает условия для муниципальных станций.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "SWMP",
+          "source": "046-050-repair-sources.json, EPA Stormwater L28–38",
+          "detail": "SWMP описывает меры управления ливневым стоком, которые реализует оператор сети.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "TMDL",
+          "source": "046-050-repair-sources.json, EPA TMDL L18–24",
+          "detail": "EPA требует учитывать сезонные колебания качества воды. Справка добавляет независимый факт к формуле.",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "held": [
+    {
+      "position": 48,
+      "id": "ecology-environment-ecological-footprint",
+      "verdict": "HOLD_DEPENDENCY",
+      "peer": {
+        "position": 79,
+        "id": "ecology-environment-wildlife-corridor",
+        "field": "answers[2].note",
+        "sha256": "b42f72e1ad2af7b7da75fb1e1283ef16e65a22ae552b48e47f1aa91545356db8"
+      }
+    }
+  ]
+}

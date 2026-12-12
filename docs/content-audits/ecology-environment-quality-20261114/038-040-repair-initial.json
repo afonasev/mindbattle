@@ -1,0 +1,160 @@
+{
+  "topicId": "ecology-environment",
+  "stage": "INITIAL_REPAIR",
+  "reviewer": "/root/reviewer",
+  "processRevision": "2026-10-25",
+  "reviewedAt": "2026-11-20T08:42:42.273Z",
+  "hashRule": "SHA-256 of UTF-8 JSON.stringify(card)",
+  "request": {
+    "path": "038-040-repair-candidates.json",
+    "sha256": "160c8d3cb5ee7a9f5334ae0d430c626c46cd43fa56e7e7f5a26834ece046eb33"
+  },
+  "snapshots": [
+    {
+      "path": "036-040-initial.json",
+      "sha256": "3e0664407310d81f9a39e21dfb305e5e7aaa7837cf094a668e3da993379592f6"
+    },
+    {
+      "path": "036-040-sources.json",
+      "sha256": "d3c035fb5cc19d6bf42f072a06f495ebaca6a635cc59f50d7583fed263f01618"
+    },
+    {
+      "path": "038-040-repair-sources.json",
+      "sha256": "ea7cf80566bc2a1d24c6868df5d324d2f71cf863b3e23641283892aa72390a21"
+    }
+  ],
+  "results": [
+    {
+      "position": 38,
+      "id": "ecology-environment-stormwater-runoff",
+      "preimageSha256": "2e91ed75802a75622a4b5b51a5d845ac1bcbf57486f6b6bdde29dbb178cc99ec",
+      "sha256": "fb37c9e80ae34044870092554ea71954e00065416632d46f6a6195a1dbf5df4c",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "Новая ситуация требует разделить компоненты общесплавной сети. Данные о потоке из зданий исключают бытовую воду из новой сети. EPA подтверждает раздельный путь ливневого стока и возможность выпуска без очистных сооружений. Справки не выдают ключ к нормативам №039. Уровень medium подтверждён.",
+      "peerCheck": "№036 классифицирует вид источника при переливе общей сети, здесь нужно определить поток после разделения. В №039 обновлённая справка о масле не объясняет отдельную сеть. №081 проверяет дождевую бочку, а world-cities-092 — название отводящего тоннеля.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Сточные воды",
+          "source": "036-040-sources.json, EPA Municipal Wastewater L15–22",
+          "detail": "EPA подтверждает повторное использование очищенного потока. Справка не раскрывает вторичные нормативы из №039.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Ливневый сток",
+          "source": "038-040-repair-sources.json, EPA Stormwater L28–38; 036-040-sources.json, NOAA Point Source L11–16",
+          "detail": "В сток с городских поверхностей попадают загрязнители. Справка добавляет их происхождение к различию сетей.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Сельскохозяйственный сток",
+          "source": "036-040-sources.json, EPA Nonpoint Source: Agriculture L13–15, L43–48",
+          "detail": "EPA подтверждает перенос удобрений и почвенных частиц с сельскохозяйственных участков. Здесь не описана связь обработки почвы со стоком из №040.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Оборотная вода",
+          "source": "036-040-sources.json, EPA WaterSense L37–41",
+          "detail": "Градирни отводят тепло из циркулирующей воды. Нет описания облака капель из energy-power-cooling-tower-heat.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "id": "ecology-environment-sewage-effluent",
+      "preimageSha256": "a0236a4a9fc5d5cd79f7fa172ba07742037a75a9a3d4f0f8319b66921f19a8fe",
+      "sha256": "e1d7dc9b8523fff00daa26bb12d72b81ce07dae9bfaa592fce1692fb33659080",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "EPA называет нормативы вторичной очистки минимальными требованиями к сбросам муниципальных сооружений очистки сточных вод. При сравнении с ливневым стоком и другими водами требуется знать назначение этих нормативов. Справка про очистку объясняет образование органических осадков. Взаимной подсказки с №038 больше нет.",
+      "peerCheck": "№038 теперь сообщает о повторном использовании очищенной воды, без вторичных нормативов. №040 объясняет роль разрешения в общей форме, без вида очистки. world-cities-089/091 и ecology-environment-constructed-wetland спрашивают о названиях объектов или способе очистки.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Ливневый сток",
+          "source": "038-040-repair-sources.json, EPA Nonpoint Source L13–19",
+          "detail": "Источник прямо называет масло и другие загрязнители городского стока. Справка не раскрывает устройство сетей из №038.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Сточные воды",
+          "source": "038-040-repair-sources.json, EPA Municipal Wastewater L47–51",
+          "detail": "EPA описывает органические материалы, образующиеся при очистке сточных вод. Это отдельный факт о процессе.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Грунтовые воды",
+          "source": "036-040-sources.json, USGS Aquifers and Groundwater L48–52, L75–80",
+          "detail": "USGS подтверждает понижение уровня воды в водоносном горизонте при интенсивном отборе.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Оборотная вода",
+          "source": "036-040-sources.json, EPA WaterSense L37–41",
+          "detail": "Оборотную воду используют для отвода тепла от оборудования. Справка не называет выпуск нагретой воды в реку из №035.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "id": "ecology-environment-agricultural-runoff",
+      "preimageSha256": "b34eca2e8872bcc12cc4624718289913d81f13546c802d53befa00ec413fa842",
+      "sha256": "51f30e05f1c1f856b20c32d97c9e8cb0c0de0ae80be54df4b379ab18e98a2f48",
+      "verdict": "HOLD",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "EPA L103–106 подтверждает, что сохранение почвы нетронутой между уборкой и посевом уменьшает сток. Справка о бактериях и пестицидах подтверждена. Все варианты теперь называют потоки, но только ключ относится к сельскому хозяйству. Уборка урожая и посев раскрывают отрасль. Игроку не нужно знать, как обработка почвы влияет на сток. Калибровка medium осталась незакрытой после одного направленного цикла.",
+      "peerCheck": "agriculture-13-2 проверяет название обработки с прямым посевом, а №040 — воздействие на поток в ручей. №091 относится к полосам вдоль водотока. В исправленном тексте таких полос нет. Дефект №040 относится к сложности, а не к дублю.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Городской поверхностный сток",
+          "source": "038-040-repair-sources.json, EPA Nonpoint Source L13–19",
+          "detail": "EPA подтверждает перенос масел с городских поверхностей. Справка не раскрывает раздельную схему канализации из №038.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Сельскохозяйственный сток",
+          "source": "036-040-sources.json, EPA Nonpoint Source: Agriculture L13–15, L43–48",
+          "detail": "EPA указывает перенос бактерий и пестицидов со стоком сельскохозяйственных угодий. Справка дополняет объяснение эрозии.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Дренажный сток из шахт",
+          "source": "038-040-repair-sources.json, EPA Nonpoint Source L13–19",
+          "detail": "EPA приводит кислотный дренаж из заброшенных шахт. Пример соответствует варианту.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Сброс очищенных сточных вод",
+          "source": "038-040-repair-sources.json, EPA Municipal Wastewater L20–25",
+          "detail": "Разрешения могут устанавливать условия сброса очищенного потока с муниципальных предприятий. Здесь нет упоминания вторичных нормативов из №039.",
+          "verdict": "PASS"
+        }
+      ],
+      "finding": {
+        "field": "prompt and distractors",
+        "code": "DIFFICULTY",
+        "severity": "blocking",
+        "detail": "Игрок выбирает сельскохозяйственную категорию по уборке урожая и посеву, без применения знаний о стоке. Исходный уровень medium сохраняется. Цикл исчерпан."
+      }
+    }
+  ]
+}

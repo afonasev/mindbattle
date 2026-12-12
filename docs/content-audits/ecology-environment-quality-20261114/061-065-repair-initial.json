@@ -1,0 +1,161 @@
+{
+  "topicId": "ecology-environment",
+  "stage": "INITIAL_REPAIR",
+  "reviewer": "/root/reviewer",
+  "processRevision": "2026-10-25",
+  "reviewedAt": "2026-11-20T09:12:07.478Z",
+  "hashRule": "SHA-256 of UTF-8 JSON.stringify(card)",
+  "request": {
+    "path": "061-065-repair-candidates.json",
+    "sha256": "55a38ea0bf80fa5929f240bb01c2074709ca12820991a34e832cf7e4f05463e5"
+  },
+  "snapshots": [
+    {
+      "path": "061-065-initial.json",
+      "sha256": "5bcba71676bb1397c63cbbd9e049e294be571d71982625fa33fcb0c03d1dcdff"
+    },
+    {
+      "path": "061-065-candidates.json",
+      "sha256": "a0b1991185092621769b7dc1d6448daebcd66c60960959533550e8db4aba662e"
+    },
+    {
+      "path": "061-065-repair-sources.json",
+      "sha256": "aff729beba489bab851deb33f11c2b0586cf570ff17075eb34ca26fab662fbb0"
+    }
+  ],
+  "results": [
+    {
+      "position": 61,
+      "id": "ecology-environment-carrying-capacity",
+      "preimageSha256": "1920e877ec472af72f0091b1e4bb40113b83d48401e479743bd251723a77a707",
+      "sha256": "a584ce58f87d72a4d81d18179d90f94fc95e0d1ff9de614ccdce8798bb2b38bc",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "OpenStax прямо обозначает ёмкость среды буквой K. Уменьшается множитель, а не обязательно весь прирост. При N = K множитель и прирост равны нулю. Внешние справки Biology дают только определение максимальной численности. Они не связывают её с K и не объясняют множитель.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Ёмкость среды",
+          "source": "061-065-sources.json, OpenStax Population Dynamics § Intro; Environmental Limits L53–61",
+          "detail": "Устойчивый предел зависит от ресурсов. Сухие периоды могут менять доступность воды и величину предела.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Плотность популяции",
+          "source": "061-065-supplemental-sources.json, OpenStax Population Demography L34–40",
+          "detail": "Плотность выражают числом особей на площадь или объём.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Скорость роста популяции",
+          "source": "061-065-sources.json, OpenStax Environmental Limits L49–61",
+          "detail": "При сокращении доступных ресурсов рост может замедлиться.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Видовое богатство",
+          "source": "025-index-alternatives-context.json, EPA Fish Protocols L51–66",
+          "detail": "Источник показывает расчёт числа видов для рыб, в том числе для местных рыб.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "id": "ecology-environment-keystone-species",
+      "preimageSha256": "670becfef10e86257df592fb432cde8bb9047f5c5e70257bfe58135cb8b8d6f7",
+      "sha256": "90864c8045b9dbf0c82a5c82e97c90d9a7b323b0cefca066aada1e9501c8ba6e",
+      "verdict": "PASS",
+      "scope": "full card, candidate dependency check",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 0,
+      "detail": "Хеш №063 сохранён. Новая справка №065 называет морскую звезду Pisaster ochraceus. В ней нет калана, морских ежей, водорослей или изменения следующего звена пищевой сети. Точная кандидатная зависимость закрыта. Повторно сверить применённый №065 в FINAL.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Индикаторный вид",
+          "source": "025-index-alternatives-context.json, EPA Fish Protocols L137–145",
+          "detail": "EPA приводит чувствительные виды рыб как признак различий между участками ручьёв.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Ключевой вид",
+          "source": "061-065-sources.json, NPS Sea Otters L24–35; 061-065-supplemental-sources.json, NPS Monitoring Nearshore L83",
+          "detail": "NPS указывает цепочку калан, морской ёж и крупные водоросли. Она подтверждает действие через несколько звеньев.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Инвазивный вид",
+          "source": "061-065-sources.json, NISIC What are Invasive Species? L57–76",
+          "detail": "Вред чужеродного вида может выражаться в угрозе местным сообществам.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Вид-эдификатор",
+          "source": "NOAA Mapping and Monitoring Kelp Forests, Chapter 1 L169–184",
+          "detail": "Крупные бурые водоросли образуют заросли, используемые другими организмами как местообитание.",
+          "verdict": "PASS"
+        }
+      ],
+      "incomingDependencies": [
+        {
+          "position": 65,
+          "id": "ecology-environment-invasive-species",
+          "sha256": "169262d595e5dbcc022682eec7c815391a0abe59755ba10c9c922bcf58a373d1",
+          "field": "answers[3].note",
+          "status": "PASS_ON_CANDIDATE",
+          "checkAgainAt": "FINAL"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "id": "ecology-environment-invasive-species",
+      "preimageSha256": "ef5c3b95fbed66b9fc32c5d378b3b616f5e6a0792e9bbe80aa6bc110c2a92d47",
+      "sha256": "169262d595e5dbcc022682eec7c815391a0abe59755ba10c9c922bcf58a373d1",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "fixCycleUsed": 1,
+      "detail": "OpenStax прямо называет морскую звезду Pisaster ochraceus с северо-запада США примером ключевого вида. Справка даёт независимый пример, который не объясняет роль калана в №063. Прочие поля совпадают с INITIAL.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Индикаторный вид",
+          "source": "061-065-supplemental-sources.json, USFS RM-224 L3288–3317",
+          "detail": "Вдоль градиента загрязнения меняются встречаемость и состав чувствительных видов.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Вид-эдификатор",
+          "source": "NOAA Mapping and Monitoring Kelp Forests, Chapter 1 L169–184",
+          "detail": "NOAA прямо называет крупные бурые водоросли эдификаторами лесов водорослей в Калифорнии.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Инвазивный вид",
+          "source": "061-065-sources.json, NISIC What are Invasive Species? L57–76; NISIC Lionfish L54–73",
+          "detail": "Инвазивность требует ущерба или его вероятности. Выход за пределы ареала без ущерба недостаточен.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Ключевой вид",
+          "source": "061-065-repair-sources.json, OpenStax Community Ecology L108–111",
+          "detail": "OpenStax называет морскую звезду с северо-запада США примером ключевого вида.",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ]
+}
