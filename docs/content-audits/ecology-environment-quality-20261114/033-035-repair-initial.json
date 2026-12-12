@@ -1,0 +1,124 @@
+{
+  "topicId": "ecology-environment",
+  "stage": "INITIAL_REPAIR",
+  "reviewer": "/root/reviewer",
+  "processRevision": "2026-10-25",
+  "reviewedAt": "2026-11-20T08:37:49.686Z",
+  "hashRule": "SHA-256 of UTF-8 JSON.stringify(card)",
+  "request": {
+    "path": "033-repair-candidates.json",
+    "sha256": "59c8d9cf28cbe95ff768c6991a2f2cdf0dc9c7f3d842ae9960171ab8c548b9fc"
+  },
+  "snapshots": [
+    {
+      "path": "031-035-candidates.json",
+      "sha256": "53ee13cc8d8c0b3f10d3f1e308e016ed52871e0e9c44968c897fe838d1131d28"
+    },
+    {
+      "path": "031-035-initial.json",
+      "sha256": "8a39616f8ee5be4d3ed41c4563d65e610e801123a3108f75540d8831d1158ecd"
+    },
+    {
+      "path": "031-035-sources.json",
+      "sha256": "7db1e75738c33a05a5ad56148a62fd52935837a89c63e2b28495ac2fe87a986a"
+    },
+    {
+      "path": "026-030-final.json",
+      "sha256": "a72ad86dabcd4459215f4d6afb4049e5c8c80a108d019042658857d0fb3bd6fd"
+    }
+  ],
+  "results": [
+    {
+      "position": 33,
+      "id": "ecology-environment-acid-rain",
+      "preimageSha256": "96d9af07e48e4542bed5a2f6fd95a994d1660bd28b097eb7bec8a7c14d7e9769",
+      "sha256": "7c0a6c185f77e8320a3ec95920391ad6361ead7d9816e3c6cd107255d44bea16",
+      "verdict": "PASS",
+      "scope": "full card, directed repair",
+      "hashAndFrozen": "PASS",
+      "detail": "Формулировка связывает повышенную кислотность снега с серной и азотной кислотами, образовавшимися в атмосфере. Это устраняет ситуацию со следовым присутствием кислот в осадках. Новая справка называет разрешительный температурный лимит без повторения влияния сброса на рыб из №035.",
+      "peerCheck": "Справка №030 про сеть наблюдений не раскрывает условие о снеге. №033 по-прежнему не сообщает численную границу chemistry-acidic-ph и не повторяет признаки смога №032. Справка о лимите температуры сброса не подсказывает правило классификации источников в №036.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Тепловое загрязнение",
+          "source": "031-035-sources.json, EPA Thermal Discharges L309–313, L6997–6999",
+          "detail": "EPA описывает разрешительные требования и приводит пример отдельного лимита максимальной температуры сброса. Справка сообщает отдельный факт о регулировании.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Смог",
+          "source": "031-035-supplemental-sources.json, Canada.ca Smog § About smog",
+          "detail": "Дым лесных пожаров вносит вклад в загрязнение, главным образом вместе с другими источниками и условиями. Справка не связывает городскую дымку с озоном из №032.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Кислотные осадки",
+          "source": "031-035-sources.json, EPA What Is Acid Rain? L25–38",
+          "detail": "Кислотные осадки могут вызывать подкисление озёр и водотоков. Справка добавляет последствие.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Морской мусор",
+          "source": "026-030-sources.json, NOAA What is Marine Debris? L9–13",
+          "detail": "NOAA включает стойкие твёрдые отходы в Великих озёрах в своё определение. В справке нет сетей и металлических ёмкостей из №030.",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "id": "ecology-environment-thermal-pollution",
+      "preimageSha256": "0a1ae6bcb953bcac2a7c9872efc818f7683564f43aceb4cd7f8d1fceedd9eb71",
+      "sha256": "4395cb0db39f4dd0fe7c23cd099a3a7b876df2aaabd9c194815000bac4912bd1",
+      "verdict": "PASS",
+      "scope": "full card, incoming dependency verified on directed candidate",
+      "hashAndFrozen": "PASS",
+      "detail": "Хеш №035 не менялся. Уточнённая справка №033 сообщает об ограничении температуры в разрешении. Она не описывает наблюдаемое потепление реки ниже выпуска и изменение условий обитания рыб, по которым решают №035.",
+      "peerCheck": "№032 сообщает про влияние температуры воды на нерест, без источника тепла. Сочетание нагретого сброса с последствиями для рыб в других проверенных карточках не найдено.",
+      "optionReviews": [
+        {
+          "index": 0,
+          "text": "Кислотные осадки",
+          "source": "031-035-sources.json, EPA What Is Acid Rain? L9–16, L23–27",
+          "detail": "EPA подтверждает перенос предшественников на большие расстояния и осаждение образовавшихся кислот.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 1,
+          "text": "Разлив нефти",
+          "source": "031-035-sources.json, NOAA How Does Oil Impact Marine Life? L5–9",
+          "detail": "Нефть нарушает теплоизоляцию меха калана. В №031 правильный ответ требует узнать потерю водоотталкивания у птичьих перьев при нефтяной плёнке, которую эта справка не описывает.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 2,
+          "text": "Морской мусор",
+          "source": "026-030-sources.json, NOAA What is Marine Debris? L9–13",
+          "detail": "NOAA прямо включает брошенные суда в перечень примеров.",
+          "verdict": "PASS"
+        },
+        {
+          "index": 3,
+          "text": "Тепловое загрязнение",
+          "source": "031-035-sources.json, EPA Thermal Discharges L309–313; 025-lake-metrics-context.json, USGS OFR 2006-1080 L648–650",
+          "detail": "Температура влияет на растворение кислорода, а её рост уменьшает растворимость. Самостоятельный факт дополняет объяснение про условия обитания и размножения рыб.",
+          "verdict": "PASS"
+        }
+      ],
+      "incomingDependencies": [
+        {
+          "position": 33,
+          "id": "ecology-environment-acid-rain",
+          "sha256": "7c0a6c185f77e8320a3ec95920391ad6361ead7d9816e3c6cd107255d44bea16",
+          "field": "answers[0].note",
+          "status": "PASS_ON_CANDIDATE",
+          "checkAgainAt": "FINAL"
+        }
+      ]
+    }
+  ]
+}
